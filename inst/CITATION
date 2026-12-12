@@ -1,0 +1,24 @@
+bibentry(
+  bibtype = "Manual",
+  header = "To cite the semCTA package in publications use:",
+  title = "{semCTA}: Confirmatory Tetrad Analysis for 'lavaan' Models",
+  author = person("Harri", "Wang"),
+  year = "2026",
+  note = sprintf("R package version %s", meta$Version),
+  textVersion = paste0("Wang, H. (2026). semCTA: Confirmatory Tetrad Analysis for 'lavaan' Models. ",
+                       "R package version ", meta$Version, ".")
+)
+
+bibentry(
+  bibtype = "Article",
+  header = "Please also cite the method:",
+  title = "Confirmatory tetrad analysis",
+  author = c(person("Kenneth A.", "Bollen"), person("Kwok-fai", "Ting")),
+  journal = "Sociological Methodology",
+  year = "1993",
+  volume = "23",
+  pages = "147--175",
+  doi = "10.2307/271009",
+  textVersion = paste0("Bollen, K. A., & Ting, K.-f. (1993). Confirmatory tetrad analysis. ",
+                       "Sociological Methodology, 23, 147-175. https://doi.org/10.2307/271009")
+)

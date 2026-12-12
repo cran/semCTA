@@ -1,0 +1,492 @@
+---
+title: "Testing reflective vs formative indicators of media use"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Testing reflective vs formative indicators of media use}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+## helpers for the numbers quoted in the text
+f3 <- function(x) formatC(x, digits = 3, format = "f")
+f2 <- function(x) formatC(x, digits = 2, format = "f")
+fp <- function(p)
+  if (p < .001) "< .001" else sub("^0", "", formatC(p, digits = 3, format = "f"))
+pr <- function(x) sub("^0", "", formatC(x, digits = 3, format = "f"))   # a proportion
+## Monte Carlo summary for this vignette (1000 samples per cell)
+mc <- read.csv(system.file("extdata", "media_use_mc.csv", package = "semCTA"))
+rng <- function(x) paste(pr(min(x)), "to", pr(max(x)))
+two <- subset(mc, scenario != "formative_cc")
+f2c <- subset(mc, scenario == "formative_cc" & type == "cov")
+f2r <- subset(mc, scenario == "formative_cc" & type == "cor")
+rcor <- subset(mc, scenario == "reflective" & type == "cor")
+r250 <- subset(mc, scenario == "reflective" & N == 250)
+mc_ch <- f2c$rej_channels
+## A separate check made for this vignette (1000 samples per cell, N = 250 and 500):
+## one vs two outcomes, the MIMIC fit and the chi-square difference test.
+mx <- read.csv(system.file("extdata", "media_use_mc_extra.csv", package = "semCTA"))
+f2x <- subset(mx, scenario == "formative_cc")   # rows N = 250, 500
+rx <- subset(mx, scenario == "reflective")
+```
+
+Communication researchers often add up how often people use TV news, printed
+newspapers, news websites and social media and call the sum "news media use".
+Treating the four channels as indicators of one latent variable is a
+*reflective* (effect-indicator) specification: the four channels load on one
+latent variable F, so the covariance of two channels is the product of their
+loadings and the variance of F (σ~ij~ = λ~i~ λ~j~ φ). A *formative*
+(causal-indicator) specification instead regresses a latent variable on the
+channels, and the channels may be correlated in any pattern.
+
+The two specifications imply different sets of vanishing tetrads. Confirmatory
+tetrad analysis (CTA; Bollen & Ting, 1993) tests the vanishing tetrads that a
+model implies, and Bollen and Ting (2000) applied it to causal indicators. With
+the channels alone, CTA can test whether they behave as effect indicators of
+one factor (Bollen & Ting, 2000, Fig. 1a vs 1b), although the causal-indicator
+model with the channels alone (Fig. 1b) is not identified. With one or more
+outcomes of the latent variable, the two specifications can be compared by a
+nested tetrad test; with at least two outcomes, the formative model also
+implies vanishing tetrads of its own, so both models are tested. This vignette
+shows both.
+
+A tetrad test checks constraints on covariances. A result that is consistent
+with one specification does not show that the specification is true, and it
+does not establish the direction of influence among the variables in the
+population; other models can imply the same constraints.
+
+This vignette uses **simulated teaching data**: two data sets of N = 500, one
+generated from a reflective model and one from a formative model, so that the
+generating model is known. No real survey is analysed.
+
+## The variables and the simulated teaching data
+
+`tv`, `paper`, `web` and `social` are channel use; `know` is a
+health-and-science news knowledge score and `talk` is how often people talk
+with others about news. All variables have population variance 1.
+
+```{r scenarios}
+library(semCTA)
+
+vars <- c("tv", "paper", "web", "social", "know", "talk")
+ch <- vars[1:4]
+
+## Reflective scenario: one latent variable F with loadings .70 .60 .55 .50
+## (channels) and paths .45 (know) and .40 (talk); all errors uncorrelated.
+sigma_reflective <- function() {
+  L <- c(.70, .60, .55, .50, .45, .40)
+  S <- tcrossprod(L); diag(S) <- 1
+  dimnames(S) <- list(vars, vars); S
+}
+## Formative scenario: correlated channels; eta regressed on the channels
+## (weights .35 .30 .25 .20, disturbance variance chosen so that Var(eta) = 1);
+## know and talk load on eta (.60, .50).
+sigma_formative <- function() {
+  Phi <- matrix(c(1, .35, .15, .10,
+                  .35, 1, .30, .05,
+                  .15, .30, 1, .40,
+                  .10, .05, .40, 1), 4, 4)
+  g <- c(.35, .30, .25, .20); b <- c(.60, .50)
+  S <- matrix(0, 6, 6, dimnames = list(vars, vars))
+  S[1:4, 1:4] <- Phi
+  S[1:4, 5:6] <- outer(drop(Phi %*% g), b); S[5:6, 1:4] <- t(S[1:4, 5:6])
+  S[5:6, 5:6] <- tcrossprod(b); diag(S)[5:6] <- 1
+  S
+}
+sim_teaching <- function(S, N, seed) {
+  set.seed(seed)
+  X <- matrix(rnorm(N * ncol(S)), N) %*% chol(S)
+  colnames(X) <- colnames(S)
+  as.data.frame(round(X, 6))
+}
+d_ref <- sim_teaching(sigma_reflective(), 500, 20261107)
+d_for <- sim_teaching(sigma_formative(), 500, 20261108)
+```
+
+The same two data sets are included in the package as `media_use_sim`
+(see `?media_use_sim`):
+
+```{r shipped}
+all.equal(d_ref, subset(media_use_sim, truth == "reflective", select = -truth),
+          check.attributes = FALSE)
+all.equal(d_for, subset(media_use_sim, truth == "formative", select = -truth),
+          check.attributes = FALSE)
+```
+
+Cronbach's alpha of the four channels is modest in both data sets, and it does
+not tell us which model generated which data set:
+
+```{r alpha}
+alpha <- function(d) {
+  C <- cov(d); k <- ncol(d)
+  k / (k - 1) * (1 - sum(diag(C)) / sum(C))
+}
+round(c(reflective_data = alpha(d_ref[ch]), formative_data = alpha(d_for[ch])), 3)
+```
+
+## The two candidate models
+
+```{r models}
+reflective <- "
+  F =~ tv + paper + web + social
+  know ~ F
+  talk ~ F
+  know ~~ talk"
+formative <- "
+  eta =~ know + talk
+  eta ~ tv + paper + web + social"
+```
+
+The line `know ~~ talk` is what lavaan's `sem()` adds by default
+(`auto.cov.y = TRUE`, which frees the residual covariances of dependent
+variables; here `know` and `talk`). semCTA reads model syntax with the `sem()`
+defaults, except that it sets `fixed.x = FALSE`, so that the covariances of
+exogenous observed variables are drawn like other free parameters. The line is
+written out here so that it is visible. It matters for CTA: it removes every
+tetrad that contains the covariance of `know` and `talk`. Compare the number of
+vanishing tetrads and of nonredundant tetrads (df) with the line and with
+`know ~~ 0*talk`:
+
+```{r implied-counts}
+i_cov <- implied_tetrads(reflective, vars = vars, seed = 1)
+i_zero <- implied_tetrads(sub("know ~~ talk", "know ~~ 0*talk", reflective),
+                          vars = vars, seed = 1)
+rbind(with_residual_cov = c(vanishing = i_cov$n_vanishing, df = i_cov$df),
+      fixed_to_zero = c(vanishing = i_zero$n_vanishing, df = i_zero$df))
+```
+
+Do not write the formative block with lavaan's `<~` operator. lavaan's `<~`
+fixes the disturbance variance of the composite to zero and adds its own
+scaling, so it is a different model. For this example its vanishing tetrads
+are the same, but the zero disturbance and the scaling (with `know` as marker,
+a weight fixed to 1 as well) add restrictions that are not vanishing tetrads.
+semCTA refuses `<~`; write the causal block with `~` and a free disturbance, as
+above.
+
+```{r implied}
+i_for <- implied_tetrads(formative, vars = vars, seed = 1)
+i_for
+```
+
+The formative model implies only the six tetrads of the form
+`t(channel, know, talk, channel)`: in this model the channels are related to
+`know` and `talk` only through `eta`, so their covariances with `know` and with
+`talk` are proportional. These six are among the reflective model's
+`r i_cov$n_vanishing`, so the two models are *tetrad-nested*, with the
+reflective model as the more restrictive one. The nested tetrad test compares
+them with `r i_cov$df` - `r i_for$df` = `r i_cov$df - i_for$df` degrees of
+freedom.
+
+Bollen and Ting (2000, p. 4) point out that the parameters of one model are not a
+more restrictive form of the parameters of the other, so the traditional
+likelihood-ratio test cannot compare their fit, and that a model with only
+causal indicators is sometimes not identified. CTA needs neither nested
+parameters (or nested covariance structures) nor identified models: it tests
+the implied constraints directly, without estimating either model. For the pair used here the parameters are still not nested, but
+the covariance structures are. When both paths to the outcomes are non-zero,
+the MIMIC model can reproduce the covariance matrix implied by the reflective
+model exactly, so the reflective model is a special case of the MIMIC model.
+For some parameter values the reproduction needs a negative variance (for
+example when the residual covariance of `know` and `talk` is negative enough);
+by default lavaan does not bound variances (its option `bounds` is `"none"`),
+so with the default settings the nesting holds either way. Separately,
+in both data sets here the reproduction has admissible values. A chi-square
+difference test of the two lavaan fits is therefore also possible; it is shown
+at the end.
+
+## Data generated by the reflective model
+
+```{r ref-nested}
+nt_ref <- cta_nested(reflective, formative, data = d_ref, vars = vars, seed = 1)
+nt_ref
+```
+
+The difference test is not significant at .05 (T = `r f3(nt_ref$test$chisq[3])`,
+df = `r nt_ref$test$df[3]`, p = `r fp(nt_ref$test$pvalue[3])`): the five
+constraints that the reflective model adds are consistent with the data, and
+the more restrictive reflective model is retained. This is not evidence against
+the formative model: its three nonredundant tetrads vanish under the
+reflective model too.
+
+The tested tetrads are one nonredundant set among many. In a finite sample the
+statistic depends a little on the set, so look at the range over several sets,
+and with raw continuous data also report the bootstrap p-value of Bollen and
+Ting (1998):
+
+```{r ref-sens}
+nt_ref20 <- cta_nested(reflective, formative, data = d_ref, vars = vars,
+                       reps = 20, seed = 2)
+nt_ref20
+bt_ref <- cta_boot(nt_ref, B = 1000, seed = 31)
+bt_ref
+```
+
+Over 20 sets the difference ranges from `r f2(min(nt_ref20$reps$T_diff))`
+to `r f2(max(nt_ref20$reps$T_diff))`, below the .05 critical value of
+`r f2(qchisq(.95, 5))`, and the bootstrap p-value of the difference is
+`r fp(bt_ref$test$p_boot[3])`. A correct non-rejection can be close to the
+.05 line.
+
+The reflective model's own statistic is slightly different in `cta()` and in
+`cta_nested()`, because the nested test chooses its sets so that the formative
+model's set is a subset of the reflective model's set:
+
+```{r ref-cta}
+c(cta = cta(reflective, data = d_ref, vars = vars, seed = 1)$chisq,
+  cta_nested = nt_ref$test$chisq[1])
+```
+
+## Data generated by the formative model
+
+```{r for-nested}
+nt_for <- cta_nested(reflective, formative, data = d_for, vars = vars, seed = 1)
+nt_for
+bt_for <- cta_boot(nt_for, B = 1000, seed = 31)
+bt_for
+```
+
+Now the difference test rejects (T = `r f3(nt_for$test$chisq[3])`,
+df = `r nt_for$test$df[3]`, p `r fp(nt_for$test$pvalue[3])`): the data are not
+consistent with the constraints that the reflective model adds. The formative
+model's three nonredundant tetrads are consistent with the data
+(p = `r fp(nt_for$test$pvalue[2])`; bootstrap p = `r fp(bt_for$test$p_boot[2])`).
+The data are consistent with the formative specification and not with the
+reflective one; this does not exclude other models that imply the same three
+constraints.
+
+The warning about trivially vanishing tetrads counts tetrads in which near-zero
+covariances (here TV with social media, and newspaper with social media) can
+make a tetrad small whatever the model. Bollen and Ting (2000, p. 7) advise
+checking such covariances before reading a non-significant test as support for
+a model. Here the warning concerns the reflective model, which is rejected
+anyway. `summary()` marks them among the tested tetrads (column `trivial?`)
+and counts those implied but not tested (`summary(all = TRUE)` lists them),
+together with the settings (the stored method notes are in
+`nt_for$settings$notes`):
+
+```{r for-summary}
+summary(nt_for)
+```
+
+## With fewer outcomes
+
+With four channels and no outcomes, CTA tests only whether the channels'
+covariances follow one factor (df 2):
+
+```{r channels}
+onefactor <- "F =~ tv + paper + web + social"
+cta(onefactor, data = d_ref[ch], seed = 1)
+cta(onefactor, data = d_for[ch], seed = 1)
+```
+
+```{r channels-cfa, include = FALSE}
+## channels-only one-factor CFA chi-square against the saturated model
+## (quoted in the last section)
+p_cfa <- sapply(list(d_ref, d_for), function(d)
+  unname(lavaan::fitMeasures(lavaan::cfa(onefactor, data = d[ch]), "pvalue")))
+p_cta <- sapply(list(d_ref, d_for), function(d)
+  suppressWarnings(cta(onefactor, data = d[ch], seed = 1))$pvalue)
+```
+
+The test rejects for the formative data, whose channels were generated as a
+"traditional" and a "digital" pair, and does not reject for the reflective
+data.
+
+With one outcome (`know` only), the formative model implies no vanishing
+tetrads, but the reflective model does, so the nested test still runs; it now
+tests all of the reflective model's constraints:
+
+```{r one-outcome}
+v5 <- vars[1:5]
+reflective1 <- "F =~ tv + paper + web + social\n know ~ F"
+formative1 <- "eta =~ know\n eta ~ tv + paper + web + social"
+nt1_ref <- cta_nested(reflective1, formative1, data = d_ref[v5], vars = v5, seed = 1)
+nt1_for <- cta_nested(reflective1, formative1, data = d_for[v5], vars = v5, seed = 1)
+print(rbind(reflective_data = nt1_ref$test[3, -1], formative_data = nt1_for$test[3, -1]),
+      digits = 4)
+```
+
+The difference test points the right way in both data sets here
+(T = `r f3(nt1_ref$test$chisq[3])`, p = `r fp(nt1_ref$test$pvalue[3])`, and
+T = `r f3(nt1_for$test$chisq[3])`, p `r fp(nt1_for$test$pvalue[3])`).
+
+Which of the vanishing tetrads involve the outcomes? The tables count the
+outcomes (0, 1 or 2) in each vanishing tetrad of the one-outcome reflective
+model, the two-outcome reflective model and the formative model:
+
+```{r outcome-tetrads}
+n_outcomes <- function(tetrads)
+  vapply(strsplit(tetrads, "[(),]"), function(z) sum(c("know", "talk") %in% z), 0L)
+i1 <- implied_tetrads(reflective1, vars = v5, seed = 1)
+k1 <- n_outcomes(i1$vanishing$tetrad)
+k2 <- n_outcomes(i_cov$vanishing$tetrad)
+table(reflective_one_outcome = k1)
+table(reflective = k2)
+table(formative = n_outcomes(i_for$vanishing$tetrad))
+setequal(i_cov$vanishing$tetrad[k2 == 2], i_for$vanishing$tetrad)
+```
+
+With one outcome, `r sum(k1 == 1)` of the reflective model's
+`r length(k1)` vanishing tetrads already combine channels and `know`. Such
+tetrads are what can tell the two models apart when formative channels happen
+to correlate as if they had one common factor. In a third simulated scenario
+of this kind (channel correlations generated by one factor with loadings
+.60, .55, .50 and .45, weights .10, .15, .30 and .40 on `eta`, paths .60 and
+.50 from `eta` to `know` and `talk`, and Var(`eta`) = 1; labelled
+`formative_cc` in the files), the channels-only test (covariance version)
+rejected in `r rng(mc_ch)` of samples at N = 250 to 1000 (column
+`rej_channels` of the simulation summary file named at the end of the next
+section), close to or below the nominal .05, so the channels alone could not
+tell the two models apart; only tests that involve the outcomes could.
+
+What the second outcome adds is a formative model with testable constraints of
+its own: its `r i_for$n_vanishing` vanishing tetrads all involve both outcomes,
+and they are the reflective model's tetrads that involve both outcomes, so
+they test the formative model but do not separate the two models. The
+reflective model's other vanishing tetrads combine channels with one outcome
+(`r sum(k2 == 1)` of them, against `r sum(k1 == 1)` with `know` only) or involve
+the channels alone (`r sum(k2 == 0)`). In a separate check for this vignette
+under the third scenario (covariance version), the second outcome raised the
+rejection rate of the difference test at N = 500: `r pr(f2x$rej_D2[2])` of
+samples with both outcomes against `r pr(f2x$rej_D1[2])` with `know` only. On
+the same samples, `r f2x$n_D2_only[2]` were rejected only with both outcomes
+and `r f2x$n_D1_only[2]` only with `know` (exact McNemar test, p
+`r fp(f2x$mcnemar_p[2])`). At N = 250 both rates were low
+(`r pr(f2x$rej_D2[1])` and `r pr(f2x$rej_D1[1])`; `r f2x$n_D2_only[1]` against
+`r f2x$n_D1_only[1]` samples, p = `r fp(f2x$mcnemar_p[1])`), and the difference
+is within Monte Carlo error.
+
+## How often does this work? A small simulation
+
+The decision rule used above reads "formative" when the difference test rejects
+and the formative model's test does not, and "reflective" when neither the
+difference test nor the reflective model's test rejects (α = .05). In a
+simulation for this vignette (1000 samples per cell, normal data, the two
+scenarios above, `cta_nested()` with one set per sample), this decision matched
+the generating model in `r rng(two$correct[two$type == "cov"])` of samples with
+the covariance version and `r rng(two$correct[two$type == "cor"])` with the
+correlation version (`type = "cor"`), at N = 250, 500 and 1000. The top of the
+covariance range does not reflect power: at N = 250 and 500 the covariance
+version rejected a true model less often than .05 (the difference test
+rejected the true reflective model in `r pr(r250$rej_D[r250$type == "cov"])`
+of samples at N = 250, against `r pr(r250$rej_D[r250$type == "cor"])` for the
+correlation version), so it matches the reflective truth more often, but at
+these two sample sizes it has less power in the third scenario.
+
+In the third scenario, where the formative channels look one-factor, the
+decision matched the generating model less often at small N: in
+`r paste(pr(f2c$correct), collapse = ", ")` of samples at N = 250, 500 and
+1000 with the covariance version, and in
+`r paste(pr(f2r$correct), collapse = ", ")` with the correlation version.
+At N = 250 and 500, most of the misses retained the reflective model, the
+wrong one: at N = 250 the rule read "reflective" in
+`r pr(f2c$d_reflective[f2c$N == 250])` of samples with the covariance version
+and `r pr(f2r$d_reflective[f2r$N == 250])` with the correlation version
+(`r pr(f2c$d_reflective[f2c$N == 500])` and
+`r pr(f2r$d_reflective[f2r$N == 500])` at N = 500). When the channels look
+one-factor, a non-significant difference test at N = 250 or 500 often retained
+the reflective model under a formative truth; a non-rejection says only that
+the data are consistent with the reflective model.
+
+These rates hold for these scenarios only; plan the sample size for your own
+design by simulation (see `?cta_power` for the asymptotic power of a single
+test). The rates are in
+`system.file("extdata", "media_use_mc.csv", package = "semCTA")`; the
+separate check quoted in this vignette is in `media_use_mc_extra.csv` (same
+folder). The columns of both files are described in `README.md` in that
+folder.
+
+## For comparison: a chi-square difference test
+
+As noted above, for this pair of models the reflective model is a special case
+of the MIMIC model, so the two lavaan fits can also be compared by a
+chi-square difference test. The MIMIC model is fitted with `fixed.x = FALSE`,
+as semCTA does, so that both log-likelihoods include the channels and the AIC
+and BIC columns can be compared. With lavaan's default `fixed.x = TRUE` the
+chi-square difference is the same, but the MIMIC fit's log-likelihood leaves
+out the channels, and its AIC and BIC are not comparable with the reflective
+model's.
+
+```{r lr-test}
+lr_test <- function(d) {
+  fit_ref <- lavaan::sem(reflective, data = d)
+  fit_for <- lavaan::sem(formative, data = d, fixed.x = FALSE)
+  lavaan::lavTestLRT(fit_for, fit_ref)
+}
+lr_ref <- lr_test(d_ref)
+lr_ref
+lr_for <- lr_test(d_for)
+lr_for
+```
+
+The difference is `r f3(lr_ref[["Chisq diff"]][2])` (df
+`r lr_ref[["Df diff"]][2]`, p = `r fp(lr_ref[["Pr(>Chisq)"]][2])`) for the
+reflective-truth data and `r f3(lr_for[["Chisq diff"]][2])` (p
+`r fp(lr_for[["Pr(>Chisq)"]][2])`) for the formative-truth data, the same
+decisions as the nested tetrad test in these two data sets.
+
+In other samples the two tests need not agree. Under a reflective truth the
+MIMIC model's disturbance variance of eta is small (with `know` as the marker,
+its population value here is):
+
+```{r psi-pop}
+fit_pop <- lavaan::sem(formative, sample.cov = sigma_reflective(), sample.nobs = 500,
+                       sample.cov.rescale = FALSE, fixed.x = FALSE)
+lavaan::lavInspect(fit_pop, "est")$psi["eta", "eta"]
+```
+
+so in samples a negative estimate, with a lavaan warning, is common: in the
+separate check (reflective truth) it occurred in `r pr(rx$neg_psi[1])` of
+samples at N = 250 and `r pr(rx$neg_psi[2])` at N = 500. In those samples the
+chi-square difference test showed no sign of rejecting the true reflective
+model more often: it rejected in `r rx$n_rej_lr_neg_psi[1]` of the
+`r rx$n_neg_psi[1]` such samples at N = 250 and in `r rx$n_rej_lr_neg_psi[2]` of
+the `r rx$n_neg_psi[2]` at N = 500 (in `r pr(rx$rej_lr[1])` and
+`r pr(rx$rej_lr[2])` of all samples), although these subsets are small.
+
+In the third scenario, the same decision rule applied to the chi-square
+difference and the two models' own chi-square tests chose the formative model
+in `r pr(f2x$d_formative_lr[1])` and `r pr(f2x$d_formative_lr[2])` of samples
+at N = 250 and 500, against `r pr(f2x$d_formative_cta[1])` and
+`r pr(f2x$d_formative_cta[2])` with the nested tetrad test (covariance
+version). Part of this gap reflects the covariance version's conservative size
+at these sample sizes: under the reflective truth the likelihood-ratio rule
+chose the formative model in `r pr(rx$d_formative_lr[1])` and
+`r pr(rx$d_formative_lr[2])` of samples, the covariance version in
+`r pr(rx$d_formative_cta[1])` and `r pr(rx$d_formative_cta[2])`. In the main
+simulation (other samples), the correlation version chose the formative model
+in `r pr(f2r$d_formative[f2r$N == 250])` and `r pr(f2r$d_formative[f2r$N == 500])`
+of samples of the third scenario at N = 250 and 500 (and in
+`r pr(rcor$d_formative[rcor$N == 250])` and `r pr(rcor$d_formative[rcor$N == 500])`
+under the reflective truth). Where it is available, the
+likelihood-ratio test can be more powerful, mainly in comparison with the
+covariance version.
+
+CTA remains useful in two other situations. First, the nested tetrad test
+needs only that one model's vanishing tetrads include the other's. It needs
+neither the two models' covariance structures to be nested nor both models to
+be identified (Bollen and Ting, 2000, p. 4, note that non-nested parameters
+rule out the likelihood-ratio test and that a model with only causal indicators
+is sometimes under-identified, which creates difficulties in estimation), so
+it can compare models for which no chi-square difference test is available.
+Second, when one model restricts nothing, as the causal-indicator model with
+the channels alone (which is not identified), CTA
+tests the other model's vanishing tetrads without estimating either model.
+Here the other model's own chi-square test against the saturated model is an
+alternative; for the channels alone it gave p = `r fp(p_cfa[1])` (reflective data)
+and `r fp(p_cfa[2])` (formative data), against `r fp(p_cta[1])` and
+`r fp(p_cta[2])` from CTA, the same decisions at the .05 level in these two
+data sets.
+
+## References
+
+Bollen, K. A., & Ting, K.-f. (1993). Confirmatory tetrad analysis.
+*Sociological Methodology, 23*, 147-175. https://doi.org/10.2307/271009
+
+Bollen, K. A., & Ting, K.-f. (1998). Bootstrapping a test statistic for
+vanishing tetrads. *Sociological Methods & Research, 27*(1), 77-102.
+https://doi.org/10.1177/0049124198027001002
+
+Bollen, K. A., & Ting, K.-f. (2000). A tetrad test for causal indicators.
+*Psychological Methods, 5*(1), 3-22. https://doi.org/10.1037/1082-989X.5.1.3

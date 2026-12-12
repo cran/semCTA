@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Testing reflective vs formative indicators of media use</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Testing reflective vs formative indicators
+of media use</h1>
+
+
+
+<p>Communication researchers often add up how often people use TV news,
+printed newspapers, news websites and social media and call the sum
+“news media use”. Treating the four channels as indicators of one latent
+variable is a <em>reflective</em> (effect-indicator) specification: the
+four channels load on one latent variable F, so the covariance of two
+channels is the product of their loadings and the variance of F
+(σ<sub>ij</sub> = λ<sub>i</sub> λ<sub>j</sub> φ). A <em>formative</em>
+(causal-indicator) specification instead regresses a latent variable on
+the channels, and the channels may be correlated in any pattern.</p>
+<p>The two specifications imply different sets of vanishing tetrads.
+Confirmatory tetrad analysis (CTA; Bollen &amp; Ting, 1993) tests the
+vanishing tetrads that a model implies, and Bollen and Ting (2000)
+applied it to causal indicators. With the channels alone, CTA can test
+whether they behave as effect indicators of one factor (Bollen &amp;
+Ting, 2000, Fig. 1a vs 1b), although the causal-indicator model with the
+channels alone (Fig. 1b) is not identified. With one or more outcomes of
+the latent variable, the two specifications can be compared by a nested
+tetrad test; with at least two outcomes, the formative model also
+implies vanishing tetrads of its own, so both models are tested. This
+vignette shows both.</p>
+<p>A tetrad test checks constraints on covariances. A result that is
+consistent with one specification does not show that the specification
+is true, and it does not establish the direction of influence among the
+variables in the population; other models can imply the same
+constraints.</p>
+<p>This vignette uses <strong>simulated teaching data</strong>: two data
+sets of N = 500, one generated from a reflective model and one from a
+formative model, so that the generating model is known. No real survey
+is analysed.</p>
+<div id="the-variables-and-the-simulated-teaching-data" class="section level2">
+<h2>The variables and the simulated teaching data</h2>
+<p><code>tv</code>, <code>paper</code>, <code>web</code> and
+<code>social</code> are channel use; <code>know</code> is a
+health-and-science news knowledge score and <code>talk</code> is how
+often people talk with others about news. All variables have population
+variance 1.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(semCTA)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;tv&quot;</span>, <span class="st">&quot;paper&quot;</span>, <span class="st">&quot;web&quot;</span>, <span class="st">&quot;social&quot;</span>, <span class="st">&quot;know&quot;</span>, <span class="st">&quot;talk&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>ch <span class="ot">&lt;-</span> vars[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="do">## Reflective scenario: one latent variable F with loadings .70 .60 .55 .50</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="do">## (channels) and paths .45 (know) and .40 (talk); all errors uncorrelated.</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>sigma_reflective <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>  L <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">70</span>, .<span class="dv">60</span>, .<span class="dv">55</span>, .<span class="dv">50</span>, .<span class="dv">45</span>, .<span class="dv">40</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  S <span class="ot">&lt;-</span> <span class="fu">tcrossprod</span>(L); <span class="fu">diag</span>(S) <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>  <span class="fu">dimnames</span>(S) <span class="ot">&lt;-</span> <span class="fu">list</span>(vars, vars); S</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>}</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="do">## Formative scenario: correlated channels; eta regressed on the channels</span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="do">## (weights .35 .30 .25 .20, disturbance variance chosen so that Var(eta) = 1);</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="do">## know and talk load on eta (.60, .50).</span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>sigma_formative <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>  Phi <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, .<span class="dv">35</span>, .<span class="dv">15</span>, .<span class="dv">10</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>                  .<span class="dv">35</span>, <span class="dv">1</span>, .<span class="dv">30</span>, .<span class="dv">05</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>                  .<span class="dv">15</span>, .<span class="dv">30</span>, <span class="dv">1</span>, .<span class="dv">40</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>                  .<span class="dv">10</span>, .<span class="dv">05</span>, .<span class="dv">40</span>, <span class="dv">1</span>), <span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">35</span>, .<span class="dv">30</span>, .<span class="dv">25</span>, .<span class="dv">20</span>); b <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">60</span>, .<span class="dv">50</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a>  S <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="at">dimnames =</span> <span class="fu">list</span>(vars, vars))</span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a>  S[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>] <span class="ot">&lt;-</span> Phi</span>
+<span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a>  S[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="fu">outer</span>(<span class="fu">drop</span>(Phi <span class="sc">%*%</span> g), b); S[<span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>] <span class="ot">&lt;-</span> <span class="fu">t</span>(S[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>])</span>
+<span id="cb1-25"><a href="#cb1-25" tabindex="-1"></a>  S[<span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="fu">tcrossprod</span>(b); <span class="fu">diag</span>(S)[<span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb1-26"><a href="#cb1-26" tabindex="-1"></a>  S</span>
+<span id="cb1-27"><a href="#cb1-27" tabindex="-1"></a>}</span>
+<span id="cb1-28"><a href="#cb1-28" tabindex="-1"></a>sim_teaching <span class="ot">&lt;-</span> <span class="cf">function</span>(S, N, seed) {</span>
+<span id="cb1-29"><a href="#cb1-29" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb1-30"><a href="#cb1-30" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(N <span class="sc">*</span> <span class="fu">ncol</span>(S)), N) <span class="sc">%*%</span> <span class="fu">chol</span>(S)</span>
+<span id="cb1-31"><a href="#cb1-31" tabindex="-1"></a>  <span class="fu">colnames</span>(X) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(S)</span>
+<span id="cb1-32"><a href="#cb1-32" tabindex="-1"></a>  <span class="fu">as.data.frame</span>(<span class="fu">round</span>(X, <span class="dv">6</span>))</span>
+<span id="cb1-33"><a href="#cb1-33" tabindex="-1"></a>}</span>
+<span id="cb1-34"><a href="#cb1-34" tabindex="-1"></a>d_ref <span class="ot">&lt;-</span> <span class="fu">sim_teaching</span>(<span class="fu">sigma_reflective</span>(), <span class="dv">500</span>, <span class="dv">20261107</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" tabindex="-1"></a>d_for <span class="ot">&lt;-</span> <span class="fu">sim_teaching</span>(<span class="fu">sigma_formative</span>(), <span class="dv">500</span>, <span class="dv">20261108</span>)</span></code></pre></div>
+<p>The same two data sets are included in the package as
+<code>media_use_sim</code> (see <code>?media_use_sim</code>):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">all.equal</span>(d_ref, <span class="fu">subset</span>(media_use_sim, truth <span class="sc">==</span> <span class="st">&quot;reflective&quot;</span>, <span class="at">select =</span> <span class="sc">-</span>truth),</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>          <span class="at">check.attributes =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">all.equal</span>(d_for, <span class="fu">subset</span>(media_use_sim, truth <span class="sc">==</span> <span class="st">&quot;formative&quot;</span>, <span class="at">select =</span> <span class="sc">-</span>truth),</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>          <span class="at">check.attributes =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>Cronbach’s alpha of the four channels is modest in both data sets,
+and it does not tell us which model generated which data set:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  C <span class="ot">&lt;-</span> <span class="fu">cov</span>(d); k <span class="ot">&lt;-</span> <span class="fu">ncol</span>(d)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  k <span class="sc">/</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">diag</span>(C)) <span class="sc">/</span> <span class="fu">sum</span>(C))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>}</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">reflective_data =</span> <span class="fu">alpha</span>(d_ref[ch]), <span class="at">formative_data =</span> <span class="fu">alpha</span>(d_for[ch])), <span class="dv">3</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; reflective_data  formative_data </span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;           0.677           0.516</span></span></code></pre></div>
+</div>
+<div id="the-two-candidate-models" class="section level2">
+<h2>The two candidate models</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>reflective <span class="ot">&lt;-</span> <span class="st">&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="st">  F =~ tv + paper + web + social</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="st">  know ~ F</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="st">  talk ~ F</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="st">  know ~~ talk&quot;</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>formative <span class="ot">&lt;-</span> <span class="st">&quot;</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="st">  eta =~ know + talk</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="st">  eta ~ tv + paper + web + social&quot;</span></span></code></pre></div>
+<p>The line <code>know ~~ talk</code> is what lavaan’s
+<code>sem()</code> adds by default (<code>auto.cov.y = TRUE</code>,
+which frees the residual covariances of dependent variables; here
+<code>know</code> and <code>talk</code>). semCTA reads model syntax with
+the <code>sem()</code> defaults, except that it sets
+<code>fixed.x = FALSE</code>, so that the covariances of exogenous
+observed variables are drawn like other free parameters. The line is
+written out here so that it is visible. It matters for CTA: it removes
+every tetrad that contains the covariance of <code>know</code> and
+<code>talk</code>. Compare the number of vanishing tetrads and of
+nonredundant tetrads (df) with the line and with
+<code>know ~~ 0*talk</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>i_cov <span class="ot">&lt;-</span> <span class="fu">implied_tetrads</span>(reflective, <span class="at">vars =</span> vars, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>i_zero <span class="ot">&lt;-</span> <span class="fu">implied_tetrads</span>(<span class="fu">sub</span>(<span class="st">&quot;know ~~ talk&quot;</span>, <span class="st">&quot;know ~~ 0*talk&quot;</span>, reflective),</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>                          <span class="at">vars =</span> vars, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">with_residual_cov =</span> <span class="fu">c</span>(<span class="at">vanishing =</span> i_cov<span class="sc">$</span>n_vanishing, <span class="at">df =</span> i_cov<span class="sc">$</span>df),</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>      <span class="at">fixed_to_zero =</span> <span class="fu">c</span>(<span class="at">vanishing =</span> i_zero<span class="sc">$</span>n_vanishing, <span class="at">df =</span> i_zero<span class="sc">$</span>df))</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;                   vanishing df</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; with_residual_cov        33  8</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; fixed_to_zero            45  9</span></span></code></pre></div>
+<p>Do not write the formative block with lavaan’s <code>&lt;~</code>
+operator. lavaan’s <code>&lt;~</code> fixes the disturbance variance of
+the composite to zero and adds its own scaling, so it is a different
+model. For this example its vanishing tetrads are the same, but the zero
+disturbance and the scaling (with <code>know</code> as marker, a weight
+fixed to 1 as well) add restrictions that are not vanishing tetrads.
+semCTA refuses <code>&lt;~</code>; write the causal block with
+<code>~</code> and a free disturbance, as above.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>i_for <span class="ot">&lt;-</span> <span class="fu">implied_tetrads</span>(formative, <span class="at">vars =</span> vars, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>i_for</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; Model-implied vanishing tetrads (semCTA 0.1.0)</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt;   Variables (6): tv, paper, web, social, know, talk</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;   Tetrads: 45; vanishing: 6; nonredundant: 3</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;   Nonredundant set (chosen in the order of the variables):</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;     t(tv,know,talk,paper), t(tv,know,talk,web), t(tv,know,talk,social)</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?implied_tetrads</span></span></code></pre></div>
+<p>The formative model implies only the six tetrads of the form
+<code>t(channel, know, talk, channel)</code>: in this model the channels
+are related to <code>know</code> and <code>talk</code> only through
+<code>eta</code>, so their covariances with <code>know</code> and with
+<code>talk</code> are proportional. These six are among the reflective
+model’s 33, so the two models are <em>tetrad-nested</em>, with the
+reflective model as the more restrictive one. The nested tetrad test
+compares them with 8 - 3 = 5 degrees of freedom.</p>
+<p>Bollen and Ting (2000, p. 4) point out that the parameters of one
+model are not a more restrictive form of the parameters of the other, so
+the traditional likelihood-ratio test cannot compare their fit, and that
+a model with only causal indicators is sometimes not identified. CTA
+needs neither nested parameters (or nested covariance structures) nor
+identified models: it tests the implied constraints directly, without
+estimating either model. For the pair used here the parameters are still
+not nested, but the covariance structures are. When both paths to the
+outcomes are non-zero, the MIMIC model can reproduce the covariance
+matrix implied by the reflective model exactly, so the reflective model
+is a special case of the MIMIC model. For some parameter values the
+reproduction needs a negative variance (for example when the residual
+covariance of <code>know</code> and <code>talk</code> is negative
+enough); by default lavaan does not bound variances (its option
+<code>bounds</code> is <code>&quot;none&quot;</code>), so with the default
+settings the nesting holds either way. Separately, in both data sets
+here the reproduction has admissible values. A chi-square difference
+test of the two lavaan fits is therefore also possible; it is shown at
+the end.</p>
+</div>
+<div id="data-generated-by-the-reflective-model" class="section level2">
+<h2>Data generated by the reflective model</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>nt_ref <span class="ot">&lt;-</span> <span class="fu">cta_nested</span>(reflective, formative, <span class="at">data =</span> d_ref, <span class="at">vars =</span> vars, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>nt_ref</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; Nested confirmatory tetrad test (semCTA 0.1.0)</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;   N = 500; 6 variables; tetrads of covariances; normal theory</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;   Vanishing tetrads: M 33, L 6</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;  model                 chisq  df     p</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;  more restrictive (M)  9.404   8  .309</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  less restrictive (L)  0.112   3  .990</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  difference (M - L)    9.291   5  .098</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?cta_nested</span></span></code></pre></div>
+<p>The difference test is not significant at .05 (T = 9.291, df = 5, p =
+.098): the five constraints that the reflective model adds are
+consistent with the data, and the more restrictive reflective model is
+retained. This is not evidence against the formative model: its three
+nonredundant tetrads vanish under the reflective model too.</p>
+<p>The tested tetrads are one nonredundant set among many. In a finite
+sample the statistic depends a little on the set, so look at the range
+over several sets, and with raw continuous data also report the
+bootstrap p-value of Bollen and Ting (1998):</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>nt_ref20 <span class="ot">&lt;-</span> <span class="fu">cta_nested</span>(reflective, formative, <span class="at">data =</span> d_ref, <span class="at">vars =</span> vars,</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>                       <span class="at">reps =</span> <span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>nt_ref20</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; Nested confirmatory tetrad test (semCTA 0.1.0)</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;   N = 500; 6 variables; tetrads of covariances; normal theory</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;   Vanishing tetrads: M 33, L 6</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;  model                 chisq  df     p</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;  more restrictive (M)  9.404   8  .309</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;  less restrictive (L)  0.112   3  .990</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;  difference (M - L)    9.291   5  .098</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;   Over 20 sets: difference min 7.702, median 8.886, max 9.826</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?cta_nested</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>bt_ref <span class="ot">&lt;-</span> <span class="fu">cta_boot</span>(nt_ref, <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="dv">31</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>bt_ref</span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; Bootstrap tetrad test (Bollen &amp; Ting, 1998; semCTA 0.1.0)</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt;   N = 500; 6 variables; tetrads of covariances; normal theory</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt;   B = 1000 resamples; statistic T0</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt;  model                 chisq  df     p  p_boot</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co">#&gt;  more restrictive (M)  9.404   8  .309    .245</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co">#&gt;  less restrictive (L)  0.112   3  .990    .992</span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a><span class="co">#&gt;  difference (M - L)    9.291   5  .098    .076</span></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?cta_boot</span></span></code></pre></div>
+<p>Over 20 sets the difference ranges from 7.70 to 9.83, below the .05
+critical value of 11.07, and the bootstrap p-value of the difference is
+.076. A correct non-rejection can be close to the .05 line.</p>
+<p>The reflective model’s own statistic is slightly different in
+<code>cta()</code> and in <code>cta_nested()</code>, because the nested
+test chooses its sets so that the formative model’s set is a subset of
+the reflective model’s set:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cta =</span> <span class="fu">cta</span>(reflective, <span class="at">data =</span> d_ref, <span class="at">vars =</span> vars, <span class="at">seed =</span> <span class="dv">1</span>)<span class="sc">$</span>chisq,</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="at">cta_nested =</span> nt_ref<span class="sc">$</span>test<span class="sc">$</span>chisq[<span class="dv">1</span>])</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt;        cta cta_nested </span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;   9.532246   9.403647</span></span></code></pre></div>
+</div>
+<div id="data-generated-by-the-formative-model" class="section level2">
+<h2>Data generated by the formative model</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>nt_for <span class="ot">&lt;-</span> <span class="fu">cta_nested</span>(reflective, formative, <span class="at">data =</span> d_for, <span class="at">vars =</span> vars, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt; Warning: Possibly trivially vanishing tetrads in the more restrictive model</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; (M): 3 of 33 implied, 1 of 8 tested; see summary().</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>nt_for</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; Nested confirmatory tetrad test (semCTA 0.1.0)</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt;   N = 500; 6 variables; tetrads of covariances; normal theory</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;   Vanishing tetrads: M 33, L 6</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt;  model                  chisq  df       p</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;  more restrictive (M)  33.754   8  &lt; .001</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;  less restrictive (L)   0.809   3    .847</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt;  difference (M - L)    32.945   5  &lt; .001</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; Note: possibly trivial: M 1 of 8 tested, L 0 of 3 tested; see summary()</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?cta_nested</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a>bt_for <span class="ot">&lt;-</span> <span class="fu">cta_boot</span>(nt_for, <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="dv">31</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a>bt_for</span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt; Bootstrap tetrad test (Bollen &amp; Ting, 1998; semCTA 0.1.0)</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt;   N = 500; 6 variables; tetrads of covariances; normal theory</span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt;   B = 1000 resamples; statistic T0</span></span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a><span class="co">#&gt;  model                  chisq  df       p  p_boot</span></span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a><span class="co">#&gt;  more restrictive (M)  33.754   8  &lt; .001  &lt; .001</span></span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a><span class="co">#&gt;  less restrictive (L)   0.809   3    .847    .834</span></span>
+<span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a><span class="co">#&gt;  difference (M - L)    32.945   5  &lt; .001  &lt; .001</span></span>
+<span id="cb10-28"><a href="#cb10-28" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?cta_boot</span></span></code></pre></div>
+<p>Now the difference test rejects (T = 32.945, df = 5, p &lt; .001):
+the data are not consistent with the constraints that the reflective
+model adds. The formative model’s three nonredundant tetrads are
+consistent with the data (p = .847; bootstrap p = .834). The data are
+consistent with the formative specification and not with the reflective
+one; this does not exclude other models that imply the same three
+constraints.</p>
+<p>The warning about trivially vanishing tetrads counts tetrads in which
+near-zero covariances (here TV with social media, and newspaper with
+social media) can make a tetrad small whatever the model. Bollen and
+Ting (2000, p. 7) advise checking such covariances before reading a
+non-significant test as support for a model. Here the warning concerns
+the reflective model, which is rejected anyway. <code>summary()</code>
+marks them among the tested tetrads (column <code>trivial?</code>) and
+counts those implied but not tested (<code>summary(all = TRUE)</code>
+lists them), together with the settings (the stored method notes are in
+<code>nt_for$settings$notes</code>):</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">summary</span>(nt_for)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt; Nested confirmatory tetrad test: summary (semCTA 0.1.0)</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; Test (N = 500; covariances, normal theory)</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt;  model                  chisq  df       p  vanishing</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt;  more restrictive (M)  33.754   8  &lt; .001         33</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;  less restrictive (L)   0.809   3    .847          6</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;  difference (M - L)    32.945   5  &lt; .001</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; Tetrads tested (t(g,h,i,j) = s_gh*s_ij - s_gi*s_hj)</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt;  M tests all of them, L those with in_L = yes</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt;  tetrad                     value      se       z       p  in_L  trivial?</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt;  t(tv,know,talk,paper)     0.0086  0.0154   0.561    .575  yes</span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt;  t(tv,know,talk,web)      -0.0034  0.0178  -0.189    .850  yes</span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co">#&gt;  t(tv,know,talk,social)    0.0047  0.0182   0.261    .794  yes</span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="co">#&gt;  t(tv,paper,web,social)    0.1161  0.0223   5.208  &lt; .001</span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="co">#&gt;  t(tv,web,social,paper)   -0.0117  0.0101  -1.157    .247        yes</span></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co">#&gt;  t(tv,paper,web,know)      0.0500  0.0165   3.025    .002</span></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a><span class="co">#&gt;  t(tv,web,know,paper)     -0.0314  0.0143  -2.190    .029</span></span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a><span class="co">#&gt;  t(tv,paper,social,know)   0.0563  0.0178   3.171    .002</span></span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a><span class="co">#&gt;  trivial? = possibly trivially vanishing (Bollen &amp; Ting, 2000); see ?cta</span></span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a><span class="co">#&gt;  possibly trivial, untested by a model implying it: 2; see summary(all = TRUE)</span></span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a><span class="co">#&gt; Settings</span></span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a><span class="co">#&gt;  variables (6): tv, paper, web, social, know, talk</span></span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a><span class="co">#&gt;  vanishing tetrads: 5 random parameter draws; seed 1</span></span></code></pre></div>
+</div>
+<div id="with-fewer-outcomes" class="section level2">
+<h2>With fewer outcomes</h2>
+<p>With four channels and no outcomes, CTA tests only whether the
+channels’ covariances follow one factor (df 2):</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>onefactor <span class="ot">&lt;-</span> <span class="st">&quot;F =~ tv + paper + web + social&quot;</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">cta</span>(onefactor, <span class="at">data =</span> d_ref[ch], <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; Confirmatory tetrad analysis (semCTA 0.1.0)</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;   N = 500; 4 variables; tetrads of covariances; normal theory</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;   Vanishing tetrads: 3; nonredundant (tested): 2</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;  chisq  df     p</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;  3.619   2  .164</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?cta</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="fu">cta</span>(onefactor, <span class="at">data =</span> d_for[ch], <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; Warning: Possibly trivially vanishing tetrads: 1 of 3 implied, 1 of 2 tested;</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; see summary().</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt; Confirmatory tetrad analysis (semCTA 0.1.0)</span></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="co">#&gt;   N = 500; 4 variables; tetrads of covariances; normal theory</span></span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="co">#&gt;   Vanishing tetrads: 3; nonredundant (tested): 2</span></span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a><span class="co">#&gt;   chisq  df       p</span></span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a><span class="co">#&gt;  27.587   2  &lt; .001</span></span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a><span class="co">#&gt; Note: possibly trivial: 1 of 3 implied, 1 of 2 tested; see summary()</span></span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a><span class="co">#&gt; summary() for details; help: ?cta</span></span></code></pre></div>
+<p>The test rejects for the formative data, whose channels were
+generated as a “traditional” and a “digital” pair, and does not reject
+for the reflective data.</p>
+<p>With one outcome (<code>know</code> only), the formative model
+implies no vanishing tetrads, but the reflective model does, so the
+nested test still runs; it now tests all of the reflective model’s
+constraints:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>v5 <span class="ot">&lt;-</span> vars[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>reflective1 <span class="ot">&lt;-</span> <span class="st">&quot;F =~ tv + paper + web + social</span><span class="sc">\n</span><span class="st"> know ~ F&quot;</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>formative1 <span class="ot">&lt;-</span> <span class="st">&quot;eta =~ know</span><span class="sc">\n</span><span class="st"> eta ~ tv + paper + web + social&quot;</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>nt1_ref <span class="ot">&lt;-</span> <span class="fu">cta_nested</span>(reflective1, formative1, <span class="at">data =</span> d_ref[v5], <span class="at">vars =</span> v5, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>nt1_for <span class="ot">&lt;-</span> <span class="fu">cta_nested</span>(reflective1, formative1, <span class="at">data =</span> d_for[v5], <span class="at">vars =</span> v5, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; Warning: Possibly trivially vanishing tetrads in the more restrictive model</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; (M): 2 of 15 implied, 1 of 5 tested; see summary().</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">rbind</span>(<span class="at">reflective_data =</span> nt1_ref<span class="sc">$</span>test[<span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>], <span class="at">formative_data =</span> nt1_for<span class="sc">$</span>test[<span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>]),</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>      <span class="at">digits =</span> <span class="dv">4</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt;                  chisq df    pvalue</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; reflective_data  7.694  5 1.739e-01</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt; formative_data  32.469  5 4.796e-06</span></span></code></pre></div>
+<p>The difference test points the right way in both data sets here (T =
+7.694, p = .174, and T = 32.469, p &lt; .001).</p>
+<p>Which of the vanishing tetrads involve the outcomes? The tables count
+the outcomes (0, 1 or 2) in each vanishing tetrad of the one-outcome
+reflective model, the two-outcome reflective model and the formative
+model:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>n_outcomes <span class="ot">&lt;-</span> <span class="cf">function</span>(tetrads)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">vapply</span>(<span class="fu">strsplit</span>(tetrads, <span class="st">&quot;[(),]&quot;</span>), <span class="cf">function</span>(z) <span class="fu">sum</span>(<span class="fu">c</span>(<span class="st">&quot;know&quot;</span>, <span class="st">&quot;talk&quot;</span>) <span class="sc">%in%</span> z), <span class="dv">0</span><span class="dt">L</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>i1 <span class="ot">&lt;-</span> <span class="fu">implied_tetrads</span>(reflective1, <span class="at">vars =</span> v5, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>k1 <span class="ot">&lt;-</span> <span class="fu">n_outcomes</span>(i1<span class="sc">$</span>vanishing<span class="sc">$</span>tetrad)</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>k2 <span class="ot">&lt;-</span> <span class="fu">n_outcomes</span>(i_cov<span class="sc">$</span>vanishing<span class="sc">$</span>tetrad)</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="fu">table</span>(<span class="at">reflective_one_outcome =</span> k1)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt; reflective_one_outcome</span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt;  0  1 </span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt;  3 12</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="fu">table</span>(<span class="at">reflective =</span> k2)</span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt; reflective</span></span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt;  0  1  2 </span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt;  3 24  6</span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="fu">table</span>(<span class="at">formative =</span> <span class="fu">n_outcomes</span>(i_for<span class="sc">$</span>vanishing<span class="sc">$</span>tetrad))</span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt; formative</span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt; 2 </span></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt; 6</span></span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="fu">setequal</span>(i_cov<span class="sc">$</span>vanishing<span class="sc">$</span>tetrad[k2 <span class="sc">==</span> <span class="dv">2</span>], i_for<span class="sc">$</span>vanishing<span class="sc">$</span>tetrad)</span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>With one outcome, 12 of the reflective model’s 15 vanishing tetrads
+already combine channels and <code>know</code>. Such tetrads are what
+can tell the two models apart when formative channels happen to
+correlate as if they had one common factor. In a third simulated
+scenario of this kind (channel correlations generated by one factor with
+loadings .60, .55, .50 and .45, weights .10, .15, .30 and .40 on
+<code>eta</code>, paths .60 and .50 from <code>eta</code> to
+<code>know</code> and <code>talk</code>, and Var(<code>eta</code>) = 1;
+labelled <code>formative_cc</code> in the files), the channels-only test
+(covariance version) rejected in .031 to .055 of samples at N = 250 to
+1000 (column <code>rej_channels</code> of the simulation summary file
+named at the end of the next section), close to or below the nominal
+.05, so the channels alone could not tell the two models apart; only
+tests that involve the outcomes could.</p>
+<p>What the second outcome adds is a formative model with testable
+constraints of its own: its 6 vanishing tetrads all involve both
+outcomes, and they are the reflective model’s tetrads that involve both
+outcomes, so they test the formative model but do not separate the two
+models. The reflective model’s other vanishing tetrads combine channels
+with one outcome (24 of them, against 12 with <code>know</code> only) or
+involve the channels alone (3). In a separate check for this vignette
+under the third scenario (covariance version), the second outcome raised
+the rejection rate of the difference test at N = 500: .766 of samples
+with both outcomes against .664 with <code>know</code> only. On the same
+samples, 124 were rejected only with both outcomes and 22 only with
+<code>know</code> (exact McNemar test, p &lt; .001). At N = 250 both
+rates were low (.173 and .162; 49 against 38 samples, p = .284), and the
+difference is within Monte Carlo error.</p>
+</div>
+<div id="how-often-does-this-work-a-small-simulation" class="section level2">
+<h2>How often does this work? A small simulation</h2>
+<p>The decision rule used above reads “formative” when the difference
+test rejects and the formative model’s test does not, and “reflective”
+when neither the difference test nor the reflective model’s test rejects
+(α = .05). In a simulation for this vignette (1000 samples per cell,
+normal data, the two scenarios above, <code>cta_nested()</code> with one
+set per sample), this decision matched the generating model in .939 to
+.991 of samples with the covariance version and .919 to .964 with the
+correlation version (<code>type = &quot;cor&quot;</code>), at N = 250, 500 and
+1000. The top of the covariance range does not reflect power: at N = 250
+and 500 the covariance version rejected a true model less often than .05
+(the difference test rejected the true reflective model in .008 of
+samples at N = 250, against .046 for the correlation version), so it
+matches the reflective truth more often, but at these two sample sizes
+it has less power in the third scenario.</p>
+<p>In the third scenario, where the formative channels look one-factor,
+the decision matched the generating model less often at small N: in
+.176, .761, .977 of samples at N = 250, 500 and 1000 with the covariance
+version, and in .464, .838, .969 with the correlation version. At N =
+250 and 500, most of the misses retained the reflective model, the wrong
+one: at N = 250 the rule read “reflective” in .811 of samples with the
+covariance version and .504 with the correlation version (.214 and .125
+at N = 500). When the channels look one-factor, a non-significant
+difference test at N = 250 or 500 often retained the reflective model
+under a formative truth; a non-rejection says only that the data are
+consistent with the reflective model.</p>
+<p>These rates hold for these scenarios only; plan the sample size for
+your own design by simulation (see <code>?cta_power</code> for the
+asymptotic power of a single test). The rates are in
+<code>system.file(&quot;extdata&quot;, &quot;media_use_mc.csv&quot;, package = &quot;semCTA&quot;)</code>;
+the separate check quoted in this vignette is in
+<code>media_use_mc_extra.csv</code> (same folder). The columns of both
+files are described in <code>README.md</code> in that folder.</p>
+</div>
+<div id="for-comparison-a-chi-square-difference-test" class="section level2">
+<h2>For comparison: a chi-square difference test</h2>
+<p>As noted above, for this pair of models the reflective model is a
+special case of the MIMIC model, so the two lavaan fits can also be
+compared by a chi-square difference test. The MIMIC model is fitted with
+<code>fixed.x = FALSE</code>, as semCTA does, so that both
+log-likelihoods include the channels and the AIC and BIC columns can be
+compared. With lavaan’s default <code>fixed.x = TRUE</code> the
+chi-square difference is the same, but the MIMIC fit’s log-likelihood
+leaves out the channels, and its AIC and BIC are not comparable with the
+reflective model’s.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>lr_test <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  fit_ref <span class="ot">&lt;-</span> lavaan<span class="sc">::</span><span class="fu">sem</span>(reflective, <span class="at">data =</span> d)</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  fit_for <span class="ot">&lt;-</span> lavaan<span class="sc">::</span><span class="fu">sem</span>(formative, <span class="at">data =</span> d, <span class="at">fixed.x =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  lavaan<span class="sc">::</span><span class="fu">lavTestLRT</span>(fit_for, fit_ref)</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>}</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>lr_ref <span class="ot">&lt;-</span> <span class="fu">lr_test</span>(d_ref)</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>lr_ref</span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt; Chi-Squared Difference Test</span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="co">#&gt;         Df    AIC    BIC   Chisq Chisq diff    RMSEA Df diff Pr(&gt;Chisq)  </span></span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a><span class="co">#&gt; fit_for  3 8234.9 8310.8  0.1124                                         </span></span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a><span class="co">#&gt; fit_ref  8 8234.9 8289.7 10.0383     9.9259 0.044389       5    0.07736 .</span></span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
+<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a>lr_for <span class="ot">&lt;-</span> <span class="fu">lr_test</span>(d_for)</span>
+<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a>lr_for</span>
+<span id="cb15-18"><a href="#cb15-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb15-19"><a href="#cb15-19" tabindex="-1"></a><span class="co">#&gt; Chi-Squared Difference Test</span></span>
+<span id="cb15-20"><a href="#cb15-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb15-21"><a href="#cb15-21" tabindex="-1"></a><span class="co">#&gt;         Df    AIC    BIC   Chisq Chisq diff   RMSEA Df diff Pr(&gt;Chisq)    </span></span>
+<span id="cb15-22"><a href="#cb15-22" tabindex="-1"></a><span class="co">#&gt; fit_for  3 8089.5 8165.4  0.8234                                          </span></span>
+<span id="cb15-23"><a href="#cb15-23" tabindex="-1"></a><span class="co">#&gt; fit_ref  8 8152.7 8207.5 74.0188     73.195 0.16516       5  2.213e-14 ***</span></span>
+<span id="cb15-24"><a href="#cb15-24" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
+<span id="cb15-25"><a href="#cb15-25" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
+<p>The difference is 9.926 (df 5, p = .077) for the reflective-truth
+data and 73.195 (p &lt; .001) for the formative-truth data, the same
+decisions as the nested tetrad test in these two data sets.</p>
+<p>In other samples the two tests need not agree. Under a reflective
+truth the MIMIC model’s disturbance variance of eta is small (with
+<code>know</code> as the marker, its population value here is):</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>fit_pop <span class="ot">&lt;-</span> lavaan<span class="sc">::</span><span class="fu">sem</span>(formative, <span class="at">sample.cov =</span> <span class="fu">sigma_reflective</span>(), <span class="at">sample.nobs =</span> <span class="dv">500</span>,</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>                       <span class="at">sample.cov.rescale =</span> <span class="cn">FALSE</span>, <span class="at">fixed.x =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>lavaan<span class="sc">::</span><span class="fu">lavInspect</span>(fit_pop, <span class="st">&quot;est&quot;</span>)<span class="sc">$</span>psi[<span class="st">&quot;eta&quot;</span>, <span class="st">&quot;eta&quot;</span>]</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.06154436</span></span></code></pre></div>
+<p>so in samples a negative estimate, with a lavaan warning, is common:
+in the separate check (reflective truth) it occurred in .198 of samples
+at N = 250 and .100 at N = 500. In those samples the chi-square
+difference test showed no sign of rejecting the true reflective model
+more often: it rejected in 10 of the 198 such samples at N = 250 and in
+6 of the 100 at N = 500 (in .048 and .056 of all samples), although
+these subsets are small.</p>
+<p>In the third scenario, the same decision rule applied to the
+chi-square difference and the two models’ own chi-square tests chose the
+formative model in .539 and .856 of samples at N = 250 and 500, against
+.172 and .757 with the nested tetrad test (covariance version). Part of
+this gap reflects the covariance version’s conservative size at these
+sample sizes: under the reflective truth the likelihood-ratio rule chose
+the formative model in .048 and .053 of samples, the covariance version
+in .012 and .023. In the main simulation (other samples), the
+correlation version chose the formative model in .464 and .838 of
+samples of the third scenario at N = 250 and 500 (and in .045 and .045
+under the reflective truth). Where it is available, the likelihood-ratio
+test can be more powerful, mainly in comparison with the covariance
+version.</p>
+<p>CTA remains useful in two other situations. First, the nested tetrad
+test needs only that one model’s vanishing tetrads include the other’s.
+It needs neither the two models’ covariance structures to be nested nor
+both models to be identified (Bollen and Ting, 2000, p. 4, note that
+non-nested parameters rule out the likelihood-ratio test and that a
+model with only causal indicators is sometimes under-identified, which
+creates difficulties in estimation), so it can compare models for which
+no chi-square difference test is available. Second, when one model
+restricts nothing, as the causal-indicator model with the channels alone
+(which is not identified), CTA tests the other model’s vanishing tetrads
+without estimating either model. Here the other model’s own chi-square
+test against the saturated model is an alternative; for the channels
+alone it gave p = .183 (reflective data) and &lt; .001 (formative data),
+against .164 and &lt; .001 from CTA, the same decisions at the .05 level
+in these two data sets.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Bollen, K. A., &amp; Ting, K.-f. (1993). Confirmatory tetrad
+analysis. <em>Sociological Methodology, 23</em>, 147-175. <a href="https://doi.org/10.2307/271009" class="uri">https://doi.org/10.2307/271009</a></p>
+<p>Bollen, K. A., &amp; Ting, K.-f. (1998). Bootstrapping a test
+statistic for vanishing tetrads. <em>Sociological Methods &amp;
+Research, 27</em>(1), 77-102. <a href="https://doi.org/10.1177/0049124198027001002" class="uri">https://doi.org/10.1177/0049124198027001002</a></p>
+<p>Bollen, K. A., &amp; Ting, K.-f. (2000). A tetrad test for causal
+indicators. <em>Psychological Methods, 5</em>(1), 3-22. <a href="https://doi.org/10.1037/1082-989X.5.1.3" class="uri">https://doi.org/10.1037/1082-989X.5.1.3</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+Package: semCTA
+Type: Package
+Title: Confirmatory Tetrad Analysis for 'lavaan' Models
+Version: 0.1.0
+Authors@R: person("Harri", "Wang", email = "wangharri@163.com",
+    role = c("aut", "cre"))
+Description: Confirmatory tetrad analysis (CTA) for structural equation
+    models specified in 'lavaan'. The package finds the vanishing tetrads
+    implied by a model, removes redundant tetrads, and computes the
+    simultaneous chi-square test of Bollen (1990)
+    <doi:10.1177/0049124190019001003> and Bollen and Ting (1993)
+    <doi:10.2307/271009> for covariances or correlations, under normal
+    theory or distribution-free asymptotics, and for ordinal data through
+    polychoric correlations following Hipp and Bollen (2003)
+    <doi:10.1111/j.0081-1750.2003.00133.x>. It also provides nested tetrad
+    tests, power calculations from the noncentrality parameter, and the
+    bootstrap p-value of Bollen and Ting (1998)
+    <doi:10.1177/0049124198027001002>. Applications
+    to causal indicators follow Bollen and Ting (2000)
+    <doi:10.1037/1082-989X.5.1.3>.
+License: GPL-3
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1.0)
+Imports: lavaan (>= 0.6-17), stats, utils
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+LazyData: true
+Config/testthat/edition: 3
+Config/semCTA/lavaan-tested: 0.6-17, 0.7-2, 0.7-3
+Config/roxygen2/version: 8.1.1
+NeedsCompilation: no
+Packaged: 2026-11-14 07:45:04 UTC; Harri Wang
+Author: Harri Wang [aut, cre]
+Maintainer: Harri Wang <wangharri@163.com>
+Repository: CRAN
+Date/Publication: 2026-12-12 10:40:02 UTC
